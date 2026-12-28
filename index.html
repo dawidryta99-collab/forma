@@ -1,4 +1,4 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FORMA 2.0.5.1 — by Zuzia Fiks</title><style>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FORMA 2.0.6 — by Zuzia Fiks</title><style>
 :root{--bg:#f7f7f4;--ink:#242723;--muted:#747a72;--line:#e6e8e1;--accent:#657b65;--pale:#e8eee6}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}header{background:white;border-bottom:1px solid var(--line);padding:16px max(20px,calc((100vw - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-size:25px;font-weight:800;letter-spacing:.13em}.sub{font-size:11px;letter-spacing:.04em;color:var(--muted)}.shell{max-width:1120px;margin:auto;padding:30px 20px 90px}.top{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}h1{font-size:32px;letter-spacing:-.04em;margin:0}h2{font-size:21px;letter-spacing:-.03em;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}p{margin:6px 0 14px}.muted{color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}.tabs button,.ghost{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:12px}.tabs button.active{background:var(--ink);color:#fff}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 6px 20px #25342506}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.stat{font-size:29px;font-weight:750;letter-spacing:-.05em}.tag{display:inline-block;padding:5px 10px;border-radius:99px;background:var(--pale);color:#49614a;font-size:12px}.primary{border:0;border-radius:12px;background:var(--accent);color:white;padding:11px 17px;font-weight:650}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input,select,textarea{width:100%;border:1px solid #dce0d8;border-radius:11px;padding:11px;background:#fff;color:var(--ink)}textarea{min-height:80px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.choice{display:flex;gap:8px;flex-wrap:wrap}.choice button{padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:white;font-size:12px}.choice button.on{background:var(--pale);border-color:var(--accent);color:#3d5b3d}.exercise{border-top:1px solid var(--line);padding:12px 0}.small{font-size:12px}.chart{display:flex;align-items:end;gap:9px;height:155px;padding:12px 0 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:#a9bba4;border-radius:7px 7px 0 0;min-height:6px;position:relative}.bar span{position:absolute;bottom:100%;left:0;font-size:11px;white-space:nowrap}.bar em{position:absolute;top:100%;left:0;font-style:normal;font-size:10px;color:var(--muted)}.recipe{background:#f2f4ee;border-radius:14px;padding:20px}.notice{background:#fff7e7;border:1px solid #f0dfbd;padding:12px 16px;border-radius:12px;font-size:13px;margin:15px 0}.error{color:#a34242}.hidden{display:none!important}footer{color:var(--muted);font-size:12px;margin-top:30px}@media(max-width:720px){.grid,.two,.formgrid{grid-template-columns:1fr}.shell{padding:20px 14px 90px}.card{padding:17px}h1{font-size:27px}.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px}.tabs button{white-space:nowrap}header{padding:12px 16px}}
 
 /* FORMA | Etap 1 — elegancki minimalizm (wariant B) */
@@ -519,6 +519,21 @@ body.f20TrainerStart .top{display:none!important}
 .f21BookingModal .f21BookingFields,
 .f21BookingModal .f21FormCols,
 .f21BookingModal .f21Field {min-width:0}
+
+/* FORMA 2.0.6 — lokalizacje, rezerwacje cykliczne i filtr partii mięśniowych. */
+.f26CalendarLegend{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#686056}
+.f26LegendItem{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.f26LegendDot{width:13px;height:13px;flex:0 0 13px;border-radius:4px;border:1px solid}
+.f26Lesz{background:#dcebd9;border-color:#79a574}.f26Golk{background:#dfe8f8;border-color:#829ccc}
+.f26ScheduleNote{font-size:12px;line-height:1.55;margin-top:8px;color:#746b5f}
+.f26GroupRow{display:flex;align-items:center;gap:13px;flex-wrap:wrap;padding:13px 15px;margin:12px 0 15px;background:#f8f6f2;border:1px solid #e8e1d8;border-radius:13px}
+.f26GroupRow label{margin:0;white-space:nowrap;font-size:13px}
+.f26GroupRow select{width:auto;min-width:215px;max-width:100%;margin:0}
+.f26GroupRow .f26Count{font-size:12px;color:#807a72}
+.f26BookingDetails .f21BookingFields{margin-bottom:18px}
+.f26BookingDetails .f26Danger{color:#a73535;border-color:#e2c6c6;background:#fff}
+.f26BookingDetails .f26Danger:hover{background:#fff5f5}
+@media(max-width:600px){.f26GroupRow{align-items:stretch;flex-direction:column}.f26GroupRow label{white-space:normal}.f26GroupRow select{width:100%;min-width:0}}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#F0EBE5"><link rel="icon" type="image/png" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"></head><body>
 <div class="appLayout"><aside class="sidebar" id="sidebar"><div class="brand"><strong>FORMA<span>.</span></strong><small>BY ZUZIA FIKS</small></div><div class="sideNav" id="sideNav"></div><div class="sidebarFooter" id="identity">Łączenie…</div></aside>
 <div class="pagePane"><header class="mobileHeader"><div class="brand"><strong>FORMA<span>.</span></strong><small>BY ZUZIA FIKS</small></div><div id="mobileIdentity" class="mobileUser"></div></header><main class="shell"><div class="top"><div><div class="muted small">TWÓJ TRENING. TWOJE TEMPO.</div><h1 id="title">FORMA</h1></div><span class="tag">● TWOJA PRZESTRZEŃ</span></div><div id="flash"></div><nav class="tabs" id="tabs"></nav><div id="app">Ładowanie…</div><footer>FORMA | by Zuzia Fiks · Konto prywatne · Dane zapisane w Supabase.</footer></main></div></div><nav class="bottomNav" id="mobileNav" aria-label="Nawigacja mobilna"></nav><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -693,11 +708,27 @@ let calendarFormOpen=false, calendarDatePrefill='', calendarSelectedBookingId=''
 let formaCalendarInstance=null, calendarActiveView='',calendarAnchorDate='';
 const isPhoneCalendar=()=>window.matchMedia('(max-width: 760px)').matches;
 function calendarDisplayedBookings(){return bookings.filter(b=>b.status==='approved'&&(trainer()||b.client_id===me.id)&&(calendarFilterClient==='all'||b.client_id===calendarFilterClient))}
-function calendarEventRows(){return calendarDisplayedBookings().map(b=>{const c=clients.find(c=>c.id===b.client_id);const label=(b.title||'Trening')+(trainer()?' · '+(c?.full_name||'Podopieczna'):'');return {id:b.id,title:label,start:b.starts_at,end:b.ends_at,backgroundColor:'#e5eee5',borderColor:'#b6cbb6',textColor:'#2f4a36',extendedProps:{client_id:b.client_id}}})}
+function f26Location(booking,client){
+ const value=String(booking?.training_location||client?.training_location||'').trim();
+ if(/lesznowola/i.test(value))return 'Xtreme Lesznowola';
+ if(/gołków|golkow|golków/i.test(value))return 'Xtreme Gołków';
+ return value||'Lokalizacja do ustalenia';
+}
+function f26LocationColors(value){
+ if(value==='Xtreme Lesznowola')return {backgroundColor:'#dcebd9',borderColor:'#79a574',textColor:'#254c30'};
+ if(value==='Xtreme Gołków')return {backgroundColor:'#dfe8f8',borderColor:'#829ccc',textColor:'#28466e'};
+ return {backgroundColor:'#efeae3',borderColor:'#c6b8a6',textColor:'#55483d'};
+}
+function calendarEventRows(){return calendarDisplayedBookings().map(b=>{
+ const c=clients.find(x=>x.id===b.client_id),where=f26Location(b,c),short=where==='Xtreme Lesznowola'?'Lesznowola':where==='Xtreme Gołków'?'Gołków':'Bez lokalizacji';
+ const label=(b.title||'Trening')+(trainer()?' · '+(c?.full_name||'Podopieczna'):'')+' · '+short;
+ return {id:b.id,title:label,start:b.starts_at,end:b.ends_at,...f26LocationColors(where),extendedProps:{client_id:b.client_id,location:where}};
+})}
+
 function calendarAddAt(date){if(!trainer())return;calendarDatePrefill=localDateTime(date||new Date(Date.now()+86400000));calendarFormOpen=true;render();const f=$('calendarStart');if(f){f.focus();f.scrollIntoView({block:'center',behavior:'smooth'})}}
 function calendarSetFilter(id){calendarFilterClient=id;render()}
 function calendarPage(){const t=trainer();return `${card(`<div class="calendarIntro"><div><h2>Kalendarz treningów</h2><p class="hint">${t?'Kliknij pustą godzinę, aby dodać trening. Kliknij zajęty termin, aby otworzyć jego plan.':'Najedź na termin na komputerze lub dotknij go na telefonie, aby zobaczyć opis.'}</p></div>${t?`<button type="button" class="primary" onclick="calendarFormOpen? (calendarFormOpen=false,render()):calendarAddAt()">＋ Dodaj trening</button>`:''}</div>${!bookingsReady?`<div class="calendarSetup">Kalendarz wymaga poprzedniego skryptu SQL tworzącego tabelę <code>forma_bookings</code>.</div>`:''}${t&&clients.length?`<div class="calendarFilters"><label for="calendarFilter">Podopieczna:</label><select id="calendarFilter" onchange="calendarSetFilter(this.value)"><option value="all" ${calendarFilterClient==='all'?'selected':''}>Wszystkie podopieczne</option>${clients.map(c=>`<option value="${esc(c.id)}" ${calendarFilterClient===c.id?'selected':''}>${esc(c.full_name)}</option>`).join('')}</select></div>`:''}${t&&calendarFormOpen&&bookingsReady?`<form onsubmit="saveCalendarBooking(event)" class="trainingForm calendarForm"><h3 style="margin-top:0">Nowy zatwierdzony termin</h3><div class="formgrid"><div><label for="calendarClient">Podopieczna *</label><select id="calendarClient" required>${clients.map(c=>`<option value="${esc(c.id)}" ${c.id===(calendarFilterClient!=='all'?calendarFilterClient:selected)?'selected':''}>${esc(c.full_name)}</option>`).join('')}</select></div>${input('Data i godzina rozpoczęcia','calendarStart','datetime-local',calendarDatePrefill||localDateTime(new Date(Date.now()+86400000)))}<div><label for="calendarDuration">Czas trwania</label><select id="calendarDuration"><option value="60">60 minut</option><option value="75">75 minut</option><option value="90">90 minut</option></select></div></div><div class="trainingActions"><button class="ghost" type="button" onclick="calendarFormOpen=false;render()">Anuluj</button><button class="primary" type="submit">Zatwierdź termin</button></div></form>`:''}<div class="formaCalendar" id="formaCalendar" aria-label="Interaktywny kalendarz treningów"></div><div class="calendarHelp"><span class="calendarLegend"></span><span>Zatwierdzony trening</span>${t?'<span>· Przeciągnij trening, aby zmienić termin (z potwierdzeniem).</span>':''}</div>`).replace('<section class="card">','<section class="card formaCalendarCard">')}`}
-function mountFormaCalendar(){const el=$('formaCalendar');if(!el||!bookingsReady)return;if(!window.FullCalendar?.Calendar){el.innerHTML='<div class="calendarEmpty">Nie udało się załadować widoku kalendarza. Sprawdź połączenie internetowe i odśwież stronę.</div>'+f18CalendarEvents().map(b=>`<div class="flatRow"><button class="ghost" type="button" onclick="${trainer()?`openCalendarTraining('${esc(b.id)}')`:`f19OpenCalendarModal('${esc(b.id)}')`}">${esc(f18ShortDate(b.start))} · ${esc(f18ShortTime(b.start))} · ${esc(b.title||'Trening')} →</button></div>`).join('');return}
+function mountFormaCalendar(){const el=$('formaCalendar');if(!el||!bookingsReady)return;if(!window.FullCalendar?.Calendar){el.innerHTML='<div class="calendarEmpty">Nie udało się załadować widoku kalendarza. Sprawdź połączenie internetowe i odśwież stronę.</div>'+f18CalendarEvents().map(b=>`<div class="flatRow"><button class="ghost" type="button" onclick="${trainer()?`f26OpenBookingDetails('${esc(b.id)}')`:`f19OpenCalendarModal('${esc(b.id)}')`}">${esc(f18ShortDate(b.start))} · ${esc(f18ShortTime(b.start))} · ${esc(b.title||'Trening')} →</button></div>`).join('');return}
  const isMobile=isPhoneCalendar();const view=calendarActiveView|| (isMobile?'listUpcoming':'timeGridWeek');
  formaCalendarInstance=new FullCalendar.Calendar(el,{
   locale:'pl',firstDay:1,initialView:view,initialDate:calendarAnchorDate||undefined,
@@ -709,7 +740,7 @@ function mountFormaCalendar(){const el=$('formaCalendar');if(!el||!bookingsReady
   eventTimeFormat:{hour:'2-digit',minute:'2-digit',hour12:false},displayEventEnd:false,
   editable:trainer(),eventStartEditable:trainer(),eventDurationEditable:trainer(),eventOverlap:false,
   selectable:false,events:f18CalendarEvents(),
-  eventClick(info){info.jsEvent.preventDefault();if(trainer())openCalendarTraining(info.event.id);else f19OpenCalendarModal(info.event.id)},
+  eventClick(info){info.jsEvent.preventDefault();if(trainer())f26OpenBookingDetails(info.event.id);else f19OpenCalendarModal(info.event.id)},
    eventMouseEnter(info){if(!trainer()&&!isPhoneCalendar())f19ShowCalendarHover(info.event.id,info.el)},
    eventMouseLeave(info){if(!trainer()&&!isPhoneCalendar())f19ScheduleHoverClose()},
   dateClick(info){if(!trainer())return;let d=new Date(info.date);if(info.allDay){d.setHours(10,0,0,0)}calendarAddAt(d)},
@@ -718,6 +749,37 @@ function mountFormaCalendar(){const el=$('formaCalendar');if(!el||!bookingsReady
   datesSet(info){if(formaCalendarInstance){calendarAnchorDate=formaCalendarInstance.getDate().toISOString();calendarActiveView=info.view.type}}
  });
  try{formaCalendarInstance.render()}catch(e){el.innerHTML='<div class="calendarEmpty">Nie udało się uruchomić kalendarza: '+esc(e.message)+'</div>'}
+}
+/* Trainer calendar: review selected reservation, open plan or cancel (soft-delete). */
+function f26CloseBookingDetails(){document.querySelector('#f26BookingOverlay')?.remove()}
+function f26OpenBookingDetails(id){
+ if(!trainer())return openCalendarTraining(id);
+ const b=bookings.find(x=>x.id===id&&x.status==='approved');if(!b)return message('Nie znaleziono terminu.',true);
+ const c=clients.find(c=>c.id===b.client_id),where=f26Location(b,c),future=new Date(b.starts_at)>new Date();
+ f26CloseBookingDetails();
+ const backdrop=document.createElement('div');backdrop.className='f21BookingOverlay';backdrop.id='f26BookingOverlay';
+ backdrop.innerHTML=`<div class="f21BookingModal f26BookingDetails" role="dialog" aria-modal="true" aria-labelledby="f26BookingHeading">
+ <div class="f21BookingHeader"><h2 id="f26BookingHeading">Szczegóły treningu</h2><button type="button" class="f21BookingClose" onclick="f26CloseBookingDetails()" aria-label="Zamknij">×</button></div>
+ <div class="f21BookingFields"><p><strong>${esc(c?.full_name||'Podopieczna')}</strong></p><p>${esc(f18ShortDate(b.starts_at))} · ${esc(f18ShortTime(b.starts_at))}–${esc(f18ShortTime(b.ends_at))}</p><p>📍 ${esc(where)}</p>
+ ${b.forma_recurrence_id?'<p class="hint">Termin utworzony w cyklu tygodniowym. Zmiany dotyczą tylko tego wystąpienia.</p>':''}</div>
+ <div class="f21BookingActions"><button type="button" class="ghost" onclick="f26CloseBookingDetails()">Zamknij</button>
+ ${future?`<button type="button" class="ghost f26Danger" id="f26CancelButton" onclick="f26CancelBooking('${esc(b.id)}')">Anuluj ten termin</button>`:''}
+ <button type="button" class="primary" onclick="f26CloseBookingDetails();openCalendarTraining('${esc(b.id)}')">Otwórz plan</button></div></div>`;
+ backdrop.addEventListener('click',e=>{if(e.target===backdrop)f26CloseBookingDetails()});document.body.appendChild(backdrop);
+ backdrop.querySelector('.f21BookingClose')?.focus();
+}
+async function f26CancelBooking(id){
+ if(!trainer())return;
+ const b=bookings.find(b=>b.id===id&&b.status==='approved');if(!b)return message('Termin został już anulowany lub nie istnieje.',true);
+ if(new Date(b.starts_at)<=new Date())return message('Można anulować tylko przyszły termin. Historia pozostaje bez zmian.',true);
+ const date=esc(f18ShortDate(b.starts_at)+' o '+f18ShortTime(b.starts_at));
+ if(!window.confirm('Anulować trening '+date+'?\n\nTermin zniknie z kalendarza, ale plan i historia pozostaną zachowane. Jeśli to cykl, pozostałe terminy nie zostaną zmienione.'))return;
+ const button=$('f26CancelButton');if(button)button.disabled=true;
+ try{
+  const result=check(await sb.rpc('forma26_cancel_booking',{p_booking_id:id}));
+  if(!result)throw Error('Nie udało się potwierdzić anulowania terminu.');
+  f26CloseBookingDetails();await loadBookings();render();message('Termin został anulowany. Inne wystąpienia cyklu pozostały bez zmian.');
+ }catch(e){if(button)button.disabled=false;message('Nie udało się anulować treningu: '+e.message,true)}
 }
 async function openCalendarTraining(id){const b=bookings.find(x=>x.id===id&&x.status==='approved');if(!b)return message('Nie znaleziono treningu.',true);calendarSelectedBookingId=id;trainingDraft=null;
  try{if(trainer()&&selected!==b.client_id){selected=b.client_id;await loadClient()}tab='plan';const p=plans.find(x=>x.booking_id===id);if(trainer()&&!p){trainingDraft={mode:'new',booking_id:id,name:'',notes:'',items:[]}}render();const opened=document.querySelector('.trainingSaved[open]');if(opened)opened.scrollIntoView({block:'center',behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})}
@@ -1102,7 +1164,7 @@ function calendarPage(){const t=trainer(),pref=calendarDatePrefill||localDateTim
  <div class="formgrid"><div><label for="calendarStartTime">Godzina rozpoczęcia *</label><input id="calendarStartTime" type="time" required value="${prefTime}" oninput="calendarAutoEnd()"></div><div><label for="calendarEndTime">Godzina zakończenia *</label><input id="calendarEndTime" type="time" required value="${calendarDefaultEndTime(prefTime)}" oninput="calendarEndManuallyEdited=true"></div></div>
  <p class="hint">Domyślny czas treningu to 60 minut. Możesz zmienić godzinę zakończenia.</p>
  <div class="trainingActions"><button type="button" class="ghost" onclick="calendarFormOpen=false;render()">Anuluj</button><button class="primary" type="submit">Zatwierdź termin</button></div></form>`:''}
- ${!t?f18ClientCalendarExtras():''}<div id="formaCalendar" class="formaCalendar" aria-label="Interaktywny kalendarz treningów"></div><div class="calendarHelp"><span class="calendarLegend"></span> Trening z Zuzią ${t?'· Przeciągnij, by przesunąć termin':'· Treningi domowe są oznaczone ikoną domu'}</div>`).replace('<section class="card">','<section class="card formaCalendarCard">')}
+ ${!t?f18ClientCalendarExtras():''}<div id="formaCalendar" class="formaCalendar" aria-label="Interaktywny kalendarz treningów"></div><div class="calendarHelp"><span class="calendarLegend"></span> Trening z Zuzią ${t?'· Przeciągnij, by przesunąć termin':'· Treningi domowe są oznaczone ikoną domu'}</div><div class="f26CalendarLegend"><span class="f26LegendItem"><span class="f26LegendDot f26Lesz"></span> Lesznowola</span><span class="f26LegendItem"><span class="f26LegendDot f26Golk"></span> Gołków</span></div>`).replace('<section class="card">','<section class="card formaCalendarCard">')}
 async function saveCalendarBooking(e){e.preventDefault();if(!trainer())return;
  const day=v('calendarDate'),startString=v('calendarStartTime'),endString=v('calendarEndTime'),id=v('calendarClient');
  const start=new Date(`${day}T${startString}:00`),end=new Date(`${day}T${endString}:00`);
@@ -1491,7 +1553,7 @@ function captureTrainingDraft(){
 }
 function f17Flip(index){captureTrainingDraft();f17Expanded=f17Expanded===index?-1:index;render()}
 function f17ChangeExercise(index,id){captureTrainingDraft();trainingDraft.items[index].exercise_id=id;render()}
-function f17AddExercise(){captureTrainingDraft();const live=f20SelectableExercises('personal');if(!live.length)return message('Dodaj najpierw ćwiczenie do biblioteki.',true);
+function f17AddExercise(){captureTrainingDraft();const live=f26FilteredExercises('personal');if(!live.length)return message('Dodaj najpierw ćwiczenie do biblioteki.',true);
  trainingDraft.items.push({exercise_id:live[0].id,sets_target:3,reps_target:'10',weight_target_kg:0,notes:''});f17Expanded=trainingDraft.items.length-1;f17MobilePane='editor';render();}
 function f17MoveExercise(index,direction){captureTrainingDraft();const to=index+direction;if(to<0||to>=trainingDraft.items.length)return;
  const a=trainingDraft.items;[a[index],a[to]]=[a[to],a[index]];f17Expanded=to;render()}
@@ -1547,7 +1609,7 @@ function f17SpecificHistory(exId){
 function f17ExerciseCard(x,i){
  const open=i===f17Expanded;
  const exercise=exercises.find(e=>e.id===x.exercise_id),name=exercise?.name||'Ćwiczenie z biblioteki';
- const choices=f20SelectableExercises('personal',exercise?.id);
+ const choices=f26FilteredExercises('personal',exercise?.id);
  return `<article class="f17Exercise ${open?'active':''}"><div class="f17ExerciseTitle"><span class="f17Counter">${String(i+1).padStart(2,'0')}</span><button type="button" class="f17ExerciseTitleText" onclick="f17Flip(${i})" aria-expanded="${open}"><strong>${esc(name)}${exercise?.archived_at?' (archiwalne)':''}</strong><small>${esc(x.sets_target)} × ${esc(x.reps_target)} · ${esc(x.weight_target_kg)} kg</small></button><button type="button" class="f17More" onclick="f17Flip(${i})" aria-label="${open?'Zwiń':'Rozwiń'} ćwiczenie">${open?'⌃':'⌄'}</button></div>
  ${open?`<div class="f17ExerciseDetails"><div class="f17LabelGroup"><label for="trainingExercise-${i}">Ćwiczenie</label><select id="trainingExercise-${i}" onchange="f17ChangeExercise(${i},this.value)">${choices.map(e=>`<option value="${esc(e.id)}" ${e.id===x.exercise_id?'selected':''}>${esc(e.name)}${e.archived_at?' (archiwalne)':''}</option>`).join('')}</select></div>
  <div class="f17Fields3"><div class="f17LabelGroup"><label for="trainingSets-${i}">Serie</label><input id="trainingSets-${i}" type="number" min="1" max="30" step="1" value="${esc(x.sets_target)}"></div><div class="f17LabelGroup"><label for="trainingReps-${i}">Powtórzenia</label><input id="trainingReps-${i}" maxlength="40" value="${esc(x.reps_target)}"></div><div class="f17LabelGroup"><label for="trainingWeight-${i}">Ciężar (kg)</label><input id="trainingWeight-${i}" type="number" min="0" max="9999" step="0.25" value="${esc(x.weight_target_kg)}"></div></div>
@@ -1581,7 +1643,7 @@ function f17FullEditor(){
  <div class="f17MobileSwitch"><button class="ghost ${f17MobilePane==='editor'?'active':''}" type="button" onclick="f17ChangePane('editor')">Nowy plan</button><button class="ghost ${f17MobilePane==='history'?'active':''}" type="button" onclick="f17ChangePane('history')">Poprzednie treningi</button></div>
  <div class="f17Columns ${f17MobilePane==='history'?'f17MobileHistory':''}"><div class="f17Main"><section class="f17Panel"><div class="f17SectionHeading"><h2>Tworzony trening</h2><span class="statusPill">${d.items.length} ćwiczeń</span></div>
  <div class="f17Field"><label for="trainingName">Nazwa treningu *</label><input id="trainingName" value="${esc(d.name)}" maxlength="120" placeholder="Np. Trening dołu / Upper body"></div>
- <div class="f17SectionHeading"><h2>Ćwiczenia</h2></div><div class="f17ExerciseList">${d.items.length?d.items.map(f17ExerciseCard).join(''):'<div class="f17Empty">Dodaj ćwiczenie z biblioteki albo wybierz je z kilku poprzednich treningów po prawej.</div>'}</div>
+ <div class="f17SectionHeading"><h2>Ćwiczenia</h2></div>${f26GroupControl('personal')}<div class="f17ExerciseList">${d.items.length?d.items.map(f17ExerciseCard).join(''):'<div class="f17Empty">Dodaj ćwiczenie z biblioteki albo wybierz je z kilku poprzednich treningów po prawej.</div>'}</div>
  <button class="f17AddExercise" type="button" onclick="f17AddExercise()">＋ Dodaj ćwiczenie z biblioteki</button>
  <div class="f17Field" style="margin-top:22px"><label for="trainingNotes">Wskazówki do całego treningu</label><textarea id="trainingNotes" rows="3" placeholder="Opcjonalne uwagi dla podopiecznej">${valTextarea(d.notes)}</textarea></div></section></div>${f17HistoryPanel()}</div>
  <div class="f17Saving"><p class="hint">Plan dotyczy wybranego terminu w Kalendarzu. Zapis nie zmienia historii.</p><div class="f17SaveButtons"><button class="ghost" type="button" onclick="f17CancelEditor()">Anuluj</button><button type="button" class="primary" id="saveTrainingButton" onclick="saveTrainingDraft()">✓ Zapisz plan</button></div></div></div>`;
@@ -1631,7 +1693,7 @@ function f18ClientStart(){
  const p=next?.type==='personal'?f16PlanForBooking(next.b):null;
  const title=next?.type==='home'?(next.h.title||f18HomePlan?.name||'Trening domowy'):(p?.name||next?.b?.title||'Trening z Zuzią');
  const date=next?.date;
- const location=next?.type==='home'?'W domu':(me?.training_location||'Lokalizacja do ustalenia');
+ const location=next?.type==='home'?'W domu':f26Location(next?.b,me);
  const exRows=next?.type==='home'?f20HomeItems(next.h):(p?f16PlanExercises(p):[]);
  const details=next?`<details class="f19StartDetails"><summary>Rozwiń szczegóły treningu <span aria-hidden="true">⌄</span></summary><div class="f19StartInside">${p?.description?`<p>${esc(p.description)}</p>`:''}${next.type==='home'&&next.h?.notes_snapshot?`<p>${esc(next.h.notes_snapshot)}</p>`:''}
  ${exRows.length?exRows.map((x,i)=>`<div class="f18SimpleExercise"><b>${i+1}. ${esc(next.type==='home'?x.exercise_name_snapshot:exerciseDisplayName(x))}</b><span>${esc(x.sets_target)} × ${esc(x.reps_target)} · ${esc(x.weight_target_kg??0)} kg</span>${x.notes?`<small>${esc(x.notes)}</small>`:''}</div>`).join(''):'<p class="hint">Zuzia nie dodała jeszcze ćwiczeń do tego terminu.</p>'}</div></details>`:'';
@@ -1673,7 +1735,7 @@ function f19CalendarSummary(id){
  }
  const b=bookings.find(x=>x.id===id&&x.client_id===clientId()&&x.status==='approved');if(!b)return null;
  const p=f16PlanForBooking(b);
- return {id,type:'personal',title:p?.name||b.title||'Trening z Zuzią',start:b.starts_at,end:b.ends_at,location:me.training_location||'Lokalizacja do ustalenia',description:p?.description||'Trening z Zuzią',count:p?f16PlanExercises(p).length:0};
+ return {id,type:'personal',title:p?.name||b.title||'Trening z Zuzią',start:b.starts_at,end:b.ends_at,location:f26Location(b,me),description:p?.description||'Trening z Zuzią',count:p?f16PlanExercises(p).length:0};
 }
 function f19PopupContents(d,modal){
  const desc=String(d.description||'').trim();const excerpt=desc.length>160?desc.slice(0,157)+'…':desc;
@@ -1935,15 +1997,15 @@ function f18CaptureHomeDraft(){if(!f18HomeEditing||!f18HomeDraft)return;
  f18HomeDraft.items.forEach((item,i)=>{if($('f18HomeEx-'+i)){item.exercise_id=v('f18HomeEx-'+i);item.sets_target=Number(v('f18HomeSets-'+i));item.reps_target=v('f18HomeReps-'+i);item.weight_target_kg=Number(v('f18HomeWeight-'+i));item.notes=v('f18HomeItemNote-'+i)}});
 }
 function f18HomeOpen(i){f18CaptureHomeDraft();f18HomeExpanded=f18HomeExpanded===i?-1:i;render()}
-function f18HomeAdd(){f18CaptureHomeDraft();const e=f20SelectableExercises('home')[0];if(!e)return message('Dodaj najpierw ćwiczenie domowe do biblioteki.',true);
+function f18HomeAdd(){f18CaptureHomeDraft();const e=f26FilteredExercises('home')[0];if(!e)return message('Dodaj najpierw ćwiczenie domowe do biblioteki.',true);
  f18HomeDraft.items.push({exercise_id:e.id,sets_target:3,reps_target:'10',weight_target_kg:0,notes:''});f18HomeExpanded=f18HomeDraft.items.length-1;render()}
 function f18HomeDelete(i){f18CaptureHomeDraft();f18HomeDraft.items.splice(i,1);f18HomeExpanded=f18HomeDraft.items.length?Math.min(i,f18HomeDraft.items.length-1):-1;render()}
 function f18HomeMove(i,dir){f18CaptureHomeDraft();const j=i+dir;if(j<0||j>=f18HomeDraft.items.length)return;
  [f18HomeDraft.items[i],f18HomeDraft.items[j]]=[f18HomeDraft.items[j],f18HomeDraft.items[i]];f18HomeExpanded=j;render()}
 function f18HomeEditor(){const d=f18HomeDraft;if(!d)return '';
  return `<div class="f17Editor f18HomeEditor"><div class="f17Header"><div><button type="button" class="f17Back" onclick="f18CancelHome()">← Wróć do planu treningowego</button><h1>Plan domowy</h1><p class="hint">Plan dla: ${esc(clients.find(c=>c.id===clientId())?.full_name||'Podopieczna')} · bez wyboru terminu</p></div><span class="statusPill">Tylko trenerka</span></div>
- <div class="f18HomeEditorBody"><label for="f18HomeName">Nazwa planu *</label><input id="f18HomeName" maxlength="120" value="${esc(d.name)}"><h2 style="margin-top:24px">Ćwiczenia (${d.items.length})</h2>
- ${d.items.map((x,i)=>{const ex=exercises.find(e=>e.id===x.exercise_id),open=f18HomeExpanded===i;return `<article class="f17Exercise"><div class="f17ExerciseTitle"><span class="f17Counter">${String(i+1).padStart(2,'0')}</span><button type="button" class="f17ExerciseTitleText" onclick="f18HomeOpen(${i})"><strong>${esc(ex?.name||'Ćwiczenie')}</strong><small>${esc(x.sets_target)} × ${esc(x.reps_target)} · ${esc(x.weight_target_kg)} kg</small></button><button type="button" class="f17More" onclick="f18HomeOpen(${i})">${open?'⌃':'⌄'}</button></div>${open?`<div class="f17ExerciseDetails"><label>Ćwiczenie z biblioteki</label><select id="f18HomeEx-${i}" onchange="f20HomeChangeExercise(${i},this.value)">${f20SelectableExercises('home',x.exercise_id).map(e=>`<option value="${esc(e.id)}" ${e.id===x.exercise_id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>${f20EditorOpinion(x.exercise_id)}${f18TrainerActiveAlert(x.exercise_id)}
+ <div class="f18HomeEditorBody"><label for="f18HomeName">Nazwa planu *</label><input id="f18HomeName" maxlength="120" value="${esc(d.name)}"><h2 style="margin-top:24px">Ćwiczenia (${d.items.length})</h2>${f26GroupControl('home')}
+ ${d.items.map((x,i)=>{const ex=exercises.find(e=>e.id===x.exercise_id),open=f18HomeExpanded===i;return `<article class="f17Exercise"><div class="f17ExerciseTitle"><span class="f17Counter">${String(i+1).padStart(2,'0')}</span><button type="button" class="f17ExerciseTitleText" onclick="f18HomeOpen(${i})"><strong>${esc(ex?.name||'Ćwiczenie')}</strong><small>${esc(x.sets_target)} × ${esc(x.reps_target)} · ${esc(x.weight_target_kg)} kg</small></button><button type="button" class="f17More" onclick="f18HomeOpen(${i})">${open?'⌃':'⌄'}</button></div>${open?`<div class="f17ExerciseDetails"><label>Ćwiczenie z biblioteki</label><select id="f18HomeEx-${i}" onchange="f20HomeChangeExercise(${i},this.value)">${f26FilteredExercises('home',x.exercise_id).map(e=>`<option value="${esc(e.id)}" ${e.id===x.exercise_id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>${f20EditorOpinion(x.exercise_id)}${f18TrainerActiveAlert(x.exercise_id)}
  <div class="f17Fields3"><div><label>Serie</label><input id="f18HomeSets-${i}" type="number" min="1" max="30" value="${esc(x.sets_target)}"></div><div><label>Powtórzenia</label><input id="f18HomeReps-${i}" maxlength="40" value="${esc(x.reps_target)}"></div><div><label>Ciężar (kg)</label><input id="f18HomeWeight-${i}" type="number" min="0" max="9999" step="0.25" value="${esc(x.weight_target_kg)}"></div></div>
  <label>Wskazówki</label><input id="f18HomeItemNote-${i}" value="${esc(x.notes)}" maxlength="1000"><div class="f17ItemActions"><button type="button" class="ghost" ${!i?'disabled':''} onclick="f18HomeMove(${i},-1)">↑ Wyżej</button><button type="button" class="ghost" ${i===d.items.length-1?'disabled':''} onclick="f18HomeMove(${i},1)">↓ Niżej</button><button type="button" class="ghost dangerButton" onclick="f18HomeDelete(${i})">Usuń</button></div></div>`:''}</article>`}).join('')}
  <button type="button" class="f17AddExercise" onclick="f18HomeAdd()">＋ Dodaj ćwiczenie</button><label for="f18HomeNotes">Wskazówki do całego treningu</label><textarea id="f18HomeNotes" rows="3">${valTextarea(d.notes)}</textarea></div>
@@ -2015,8 +2077,8 @@ function f18CaptureHomeDraft(){
 function f18HomeEditor(){const d=f18HomeDraft;if(!d)return '';
  return `<div class="f17Editor f18HomeEditor"><div class="f17Header"><div><button type="button" class="f17Back" onclick="f18CancelHome()">← Wróć do planu treningowego</button><h1>${d.sessionId?'Edytuj trening domowy':'Dodaj trening domowy'}</h1><p class="hint">${esc(clients.find(c=>c.id===clientId())?.full_name||'Podopieczna')} · termin trafi wyłącznie do kalendarza podopiecznej</p></div><span class="statusPill">Tylko trenerka</span></div>
  <div class="f18HomeEditorBody"><label for="f18HomeName">Nazwa treningu *</label><input id="f18HomeName" maxlength="120" value="${esc(d.name)}">${f20HomeDateFields('f20Trainer',d)}
- <h2 style="margin-top:24px">Ćwiczenia (${d.items.length})</h2>
- ${d.items.map((x,i)=>{const ex=exercises.find(e=>e.id===x.exercise_id),open=f18HomeExpanded===i;return `<article class="f17Exercise"><div class="f17ExerciseTitle"><span class="f17Counter">${String(i+1).padStart(2,'0')}</span><button type="button" class="f17ExerciseTitleText" onclick="f18HomeOpen(${i})"><strong>${esc(ex?.name||'Ćwiczenie')}</strong><small>${esc(x.sets_target)} × ${esc(x.reps_target)} · ${esc(x.weight_target_kg)} kg</small></button><button type="button" class="f17More" onclick="f18HomeOpen(${i})">${open?'⌃':'⌄'}</button></div>${open?`<div class="f17ExerciseDetails"><label>Ćwiczenie z biblioteki</label><select id="f18HomeEx-${i}" onchange="f20HomeChangeExercise(${i},this.value)">${f20SelectableExercises('home',x.exercise_id).map(e=>`<option value="${esc(e.id)}" ${e.id===x.exercise_id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>${f20EditorOpinion(x.exercise_id)}${f18TrainerActiveAlert(x.exercise_id)}
+ <h2 style="margin-top:24px">Ćwiczenia (${d.items.length})</h2>${f26GroupControl('home')}
+ ${d.items.map((x,i)=>{const ex=exercises.find(e=>e.id===x.exercise_id),open=f18HomeExpanded===i;return `<article class="f17Exercise"><div class="f17ExerciseTitle"><span class="f17Counter">${String(i+1).padStart(2,'0')}</span><button type="button" class="f17ExerciseTitleText" onclick="f18HomeOpen(${i})"><strong>${esc(ex?.name||'Ćwiczenie')}</strong><small>${esc(x.sets_target)} × ${esc(x.reps_target)} · ${esc(x.weight_target_kg)} kg</small></button><button type="button" class="f17More" onclick="f18HomeOpen(${i})">${open?'⌃':'⌄'}</button></div>${open?`<div class="f17ExerciseDetails"><label>Ćwiczenie z biblioteki</label><select id="f18HomeEx-${i}" onchange="f20HomeChangeExercise(${i},this.value)">${f26FilteredExercises('home',x.exercise_id).map(e=>`<option value="${esc(e.id)}" ${e.id===x.exercise_id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>${f20EditorOpinion(x.exercise_id)}${f18TrainerActiveAlert(x.exercise_id)}
  <div class="f17Fields3"><div><label>Serie</label><input id="f18HomeSets-${i}" type="number" min="1" max="30" value="${esc(x.sets_target)}"></div><div><label>Powtórzenia</label><input id="f18HomeReps-${i}" maxlength="40" value="${esc(x.reps_target)}"></div><div><label>Ciężar (kg)</label><input id="f18HomeWeight-${i}" type="number" min="0" max="9999" step="0.25" value="${esc(x.weight_target_kg)}"></div></div>
  <label>Wskazówki</label><input id="f18HomeItemNote-${i}" value="${esc(x.notes)}" maxlength="1000"><div class="f17ItemActions"><button type="button" class="ghost" ${!i?'disabled':''} onclick="f18HomeMove(${i},-1)">↑ Wyżej</button><button type="button" class="ghost" ${i===d.items.length-1?'disabled':''} onclick="f18HomeMove(${i},1)">↓ Niżej</button><button type="button" class="ghost dangerButton" onclick="f18HomeDelete(${i})">Usuń</button></div></div>`:''}</article>`}).join('')}
  <button type="button" class="f17AddExercise" onclick="f18HomeAdd()">＋ Dodaj ćwiczenie</button><label for="f18HomeNotes">Wskazówki do treningu</label><textarea id="f18HomeNotes" rows="3" maxlength="3000">${valTextarea(d.notes)}</textarea></div>
@@ -2054,7 +2116,7 @@ function f19CalendarSummary(id){
  }
  const b=bookings.find(x=>x.id===id&&x.client_id===clientId()&&x.status==='approved');if(!b)return null;
  const p=f16PlanForBooking(b);
- return {id,type:'personal',title:p?.name||b.title||'Trening z Zuzią',start:b.starts_at,end:b.ends_at,location:me.training_location||'Lokalizacja do ustalenia',description:p?.description||'Trening z Zuzią',count:p?f16PlanExercises(p).length:0};
+ return {id,type:'personal',title:p?.name||b.title||'Trening z Zuzią',start:b.starts_at,end:b.ends_at,location:f26Location(b,me),description:p?.description||'Trening z Zuzią',count:p?f16PlanExercises(p).length:0};
 }
 function f19PopupContents(d,modal){
  const desc=String(d.description||'').trim(),excerpt=desc.length>160?desc.slice(0,157)+'…':desc;
@@ -2317,7 +2379,31 @@ function f20EditorOpinion(id){
  return `<div class="f20EditorOpinion"><strong>${esc(score)}</strong> · Ocena wybranej podopiecznej (jak bardzo lubi ćwiczenie)</div>`;
 }
 
-function f20SetCalendarType(type){f20CalendarType=type;const b=document.querySelector('.f21BookingModal button[type=submit]');if(b)b.textContent=type==='home'?'Dalej do ćwiczeń':'Zatwierdź termin'}
+
+/* FORMA 2.0.6: filtr grup w obu edytorach, bez nadpisywania zapisanego szkicu. */
+let f26PersonalGroup='all',f26HomeGroup='all';
+function f26FilteredExercises(type,currentId=''){
+ const group=type==='home'?f26HomeGroup:f26PersonalGroup;
+ return f20SelectableExercises(type,currentId)
+  .filter(e=>group==='all'||e.muscle_group===group||e.id===currentId)
+  .sort((a,b)=>String(a.muscle_group||'').localeCompare(String(b.muscle_group||''),'pl')||String(a.name||'').localeCompare(String(b.name||''),'pl'));
+}
+function f26GroupControl(type){
+ const available=f20SelectableExercises(type),group=type==='home'?f26HomeGroup:f26PersonalGroup;
+ const names=[...new Set(available.map(e=>e.muscle_group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
+ const count=group==='all'?available.length:available.filter(e=>e.muscle_group===group).length;
+ const kind=type==='home'?'domowego':'z Zuzią';
+ return `<div class="f26GroupRow"><label for="f26Muscle-${type}">Filtr partii mięśniowej</label>
+ <select id="f26Muscle-${type}" onchange="f26ChangeGroup('${type}',this.value)">
+ <option value="all" ${group==='all'?'selected':''}>Wszystkie partie</option>
+ ${names.map(n=>`<option value="${esc(n)}" ${group===n?'selected':''}>${esc(n)}</option>`).join('')}</select>
+ <span class="f26Count">${count} ćwiczeń w bibliotece ${kind}</span></div>`;
+}
+function f26ChangeGroup(type,value){
+ if(type==='home'){f18CaptureHomeDraft();f26HomeGroup=value}
+ else{captureTrainingDraft();f26PersonalGroup=value}
+ render();
+}
 function f21CloseBookingModal(){calendarFormOpen=false;render()}
 function f21HourOptions(prefTime){
  const hh=Number(String(prefTime||'').slice(0,2)),mm=Number(String(prefTime||'').slice(3,5));
@@ -2327,24 +2413,51 @@ function f21HourOptions(prefTime){
   return `<option value="${start}" ${h===prefHour?'selected':''}>${start} – ${end}</option>`;
  }).join('');
 }
+function f26SelectClientLocation(){
+ const client=clients.find(c=>c.id===v('calendarClient'));
+ const place=f26Location(null,client),input=$('f26BookingLocation');
+ if(input)input.value=['Xtreme Lesznowola','Xtreme Gołków'].includes(place)?place:'';
+}
+function f26SyncBookingFields(){
+ const home=v('f20CalendarType')==='home',fields=$('f26PersonalFields');
+ if(fields)fields.hidden=home;
+ for(const id of ['f26BookingLocation','f26Repeat']){const el=$(id);if(el){el.disabled=home;if(id==='f26BookingLocation')el.required=!home;}}
+ const btn=document.querySelector('.f21BookingModal button[type=submit]');
+ if(btn)btn.textContent=home?'Dalej do ćwiczeń':Number(v('f26Repeat'))>1?'Zatwierdź serię terminów':'Zatwierdź termin';
+}
+function f20SetCalendarType(type){f20CalendarType=type;f26SyncBookingFields()}
 function f21CalendarBookingModal(prefDate,prefTime){
  const picked=calendarFilterClient!=='all'?calendarFilterClient:selected;
+ const client=clients.find(c=>c.id===picked),place=f26Location(null,client),defaultPlace=['Xtreme Lesznowola','Xtreme Gołków'].includes(place)?place:'';
+ const home=f20CalendarType==='home';
  return `<div class="f21BookingOverlay" onclick="if(event.target===this)f21CloseBookingModal()" role="presentation">
  <div class="f21BookingModal" role="dialog" aria-modal="true" aria-labelledby="f21BookingTitle" tabindex="-1">
   <div class="f21BookingHeader"><h2 id="f21BookingTitle">Dodaj trening</h2><button type="button" class="f21BookingClose" aria-label="Zamknij okno" onclick="f21CloseBookingModal()">×</button></div>
   <form class="f21BookingForm" onsubmit="saveCalendarBooking(event)">
    <div class="f21BookingContext"><label for="calendarClient">Wybrana podopieczna *</label>
-    <select id="calendarClient" required>${clients.map(c=>`<option value="${esc(c.id)}" ${c.id===picked?'selected':''}>${esc(c.full_name||'Podopieczna')}</option>`).join('')}</select>
+    <select id="calendarClient" required onchange="f26SelectClientLocation()">${clients.map(c=>`<option value="${esc(c.id)}" ${c.id===picked?'selected':''}>${esc(c.full_name||'Podopieczna')}</option>`).join('')}</select>
    </div>
    <div class="f21BookingFields">
-    <div class="f21Field"><label for="f20CalendarType">Rodzaj treningu *</label><select id="f20CalendarType" required onchange="f20SetCalendarType(this.value)"><option value="personal" ${f20CalendarType==='personal'?'selected':''}>Z Zuzią</option><option value="home" ${f20CalendarType==='home'?'selected':''}>W domu</option></select></div>
+    <div class="f21Field"><label for="f20CalendarType">Rodzaj treningu *</label><select id="f20CalendarType" required onchange="f20SetCalendarType(this.value)"><option value="personal" ${!home?'selected':''}>Z Zuzią</option><option value="home" ${home?'selected':''}>W domu</option></select></div>
     <div class="f21FormCols">
       <div class="f21Field"><label for="calendarDate">Data treningu *</label><input id="calendarDate" type="date" required value="${esc(prefDate)}"></div>
       <div class="f21Field"><label for="calendarHourRange">Godzina (60 minut) *</label><select id="calendarHourRange" required>${f21HourOptions(prefTime)}</select></div>
     </div>
-    <p class="hint">Każdy trening trwa 60 minut. Trening domowy będzie widoczny tylko w kalendarzu podopiecznej.</p>
+    <div id="f26PersonalFields" ${home?'hidden':''}>
+     <div class="f21Field"><label for="f26BookingLocation">Lokalizacja treningu *</label>
+       <select id="f26BookingLocation" ${home?'disabled':'required'}>
+         <option value="">Wybierz lokalizację</option>
+         ${['Xtreme Lesznowola','Xtreme Gołków'].map(l=>`<option value="${l}" ${defaultPlace===l?'selected':''}>${l}</option>`).join('')}
+       </select></div>
+     <div class="f21Field"><label for="f26Repeat">Powtarzanie terminu</label>
+       <select id="f26Repeat" onchange="f26SyncBookingFields()" ${home?'disabled':''}>
+         <option value="1">Jednorazowo</option><option value="4">Co tydzień · 4 treningi</option>
+         <option value="8">Co tydzień · 8 treningów</option><option value="12">Co tydzień · 12 treningów</option>
+       </select><p class="f26ScheduleNote">Stały dzień i godzina także po zmianie czasu. Każdy termin można później przesunąć lub anulować osobno.</p></div>
+    </div>
+    <p class="hint">Trening z Zuzią trwa 60 minut. Trening domowy będzie widoczny wyłącznie w kalendarzu podopiecznej.</p>
    </div>
-   <div class="f21BookingActions"><button type="button" class="ghost" onclick="f21CloseBookingModal()">Anuluj</button><button type="submit" class="primary">${f20CalendarType==='home'?'Dalej do ćwiczeń':'Zatwierdź termin'}</button></div>
+   <div class="f21BookingActions"><button type="button" class="ghost" onclick="f21CloseBookingModal()">Anuluj</button><button type="submit" class="primary">${home?'Dalej do ćwiczeń':'Zatwierdź termin'}</button></div>
   </form>
  </div></div>`;
 }
@@ -2354,7 +2467,7 @@ function calendarPage(){
  const main=card(`<div class="calendarIntro"><div><h2>Kalendarz treningów</h2><p class="hint">${t?'Wybierz termin i rodzaj treningu. Terminy domowe nie zajmują kalendarza Zuzi.':'Najedź na termin na komputerze lub dotknij go na telefonie, aby zobaczyć opis.'}</p></div>${t?`<button type="button" class="primary" onclick="calendarAddAt()">＋ Dodaj trening</button>`:''}</div>
  ${!bookingsReady?'<div class="calendarSetup">Kalendarz wymaga wcześniejszej konfiguracji Supabase.</div>':''}
  ${t&&clients.length?`<div class="calendarFilters"><label for="calendarFilter">Podopieczna:</label><select id="calendarFilter" onchange="calendarSetFilter(this.value)"><option value="all" ${calendarFilterClient==='all'?'selected':''}>Wszystkie podopieczne</option>${clients.map(c=>`<option value="${esc(c.id)}" ${calendarFilterClient===c.id?'selected':''}>${esc(c.full_name)}</option>`).join('')}</select></div>`:''}
- ${!t?f18ClientCalendarExtras():''}<div id="formaCalendar" class="formaCalendar" aria-label="Interaktywny kalendarz treningów"></div><div class="calendarHelp"><span class="calendarLegend"></span> Trening z Zuzią ${t?'· Przeciągnij, by przesunąć termin':'· Treningi domowe są oznaczone ikoną domu'}</div>`).replace('<section class="card">','<section class="card formaCalendarCard">');
+ ${!t?f18ClientCalendarExtras():''}<div id="formaCalendar" class="formaCalendar" aria-label="Interaktywny kalendarz treningów"></div><div class="calendarHelp"><span class="calendarLegend"></span> Trening z Zuzią ${t?'· Przeciągnij, by przesunąć termin':'· Treningi domowe są oznaczone ikoną domu'}</div><div class="f26CalendarLegend"><span class="f26LegendItem"><span class="f26LegendDot f26Lesz"></span> Lesznowola</span><span class="f26LegendItem"><span class="f26LegendDot f26Golk"></span> Gołków</span></div>`).replace('<section class="card">','<section class="card formaCalendarCard">');
  return main+(t&&calendarFormOpen&&bookingsReady&&clients.length?f21CalendarBookingModal(prefDate,prefTime):'');
 }
 async function saveCalendarBooking(event){
@@ -2367,16 +2480,25 @@ async function saveCalendarBooking(event){
  if(type==='home'){
   try{
    if(selected!==id){selected=id;f21ProfileEditing=false;await loadClient()}
-   calendarFormOpen=false;calendarDatePrefill='';
-   tab='plan';f20TrainerHomeStart();
+   calendarFormOpen=false;calendarDatePrefill='';tab='plan';f20TrainerHomeStart();
    if(f18HomeDraft){Object.assign(f18HomeDraft,{date:day,from,to});render()}
   }catch(e){message('Nie udało się otworzyć edytora domowego: '+e.message,true)}
   return;
  }
+ const where=v('f26BookingLocation'),count=Number(v('f26Repeat'));
+ if(!['Xtreme Lesznowola','Xtreme Gołków'].includes(where))return message('Wybierz lokalizację treningu.',true);
+ if(![1,4,8,12].includes(count))return message('Wybierz poprawny sposób powtarzania.',true);
+ const btn=event.target?.querySelector('button[type="submit"]');if(btn)btn.disabled=true;
  try{
-  check(await sb.from('forma_bookings').insert({client_id:id,starts_at:start.toISOString(),ends_at:end.toISOString(),status:'approved'}));
-  calendarFormOpen=false;calendarDatePrefill='';await loadBookings();render();message('Termin z Zuzią zapisany w kalendarzu.');
- }catch(err){message(err.code==='23P01'?'Ten termin zajmuje inna rezerwacja.':'Nie udało się zapisać terminu: '+err.message,true)}
+  const added=check(await sb.rpc('forma26_create_bookings',{
+   p_client_id:id,p_first_date:day,p_hour:from+':00',p_location:where,p_occurrences:count
+  }));
+  if(!Array.isArray(added)||added.length!==count)throw Error('Nie potwierdzono wszystkich nowych terminów. Odśwież kalendarz przed ponowną próbą.');
+  calendarFormOpen=false;calendarDatePrefill='';await loadBookings();render();
+  message(count===1?'Trening z Zuzią dodany do kalendarza.':`Zapisano ${count} treningów co tydzień. Każdy ma osobny termin i może mieć osobny plan.`);
+ }catch(err){
+  message(err.code==='23P01'?'Co najmniej jeden termin pokrywa się z innym treningiem. Nie dodano żadnego terminu.':'Nie udało się zapisać terminu lub cyklu: '+err.message,true);
+ }finally{if(btn)btn.disabled=false}
 }
 function f20HomeWeekCard(h){
  const future=new Date(h.starts_at)>new Date(),items=f20HomeItems(h);
