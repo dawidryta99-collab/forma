@@ -534,6 +534,7 @@ body.f20TrainerStart .top{display:none!important}
 .f26BookingDetails .f26Danger{color:#a73535;border-color:#e2c6c6;background:#fff}
 .f26BookingDetails .f26Danger:hover{background:#fff5f5}
 @media(max-width:600px){.f26GroupRow{align-items:stretch;flex-direction:column}.f26GroupRow label{white-space:normal}.f26GroupRow select{width:100%;min-width:0}}
+.f27CardGroup{margin-bottom:12px}.f27CardGroup select{width:100%;margin-top:5px}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#F0EBE5"><link rel="icon" type="image/png" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"></head><body>
 <div class="appLayout"><aside class="sidebar" id="sidebar"><div class="brand"><strong>FORMA<span>.</span></strong><small>BY ZUZIA FIKS</small></div><div class="sideNav" id="sideNav"></div><div class="sidebarFooter" id="identity">Łączenie…</div></aside>
 <div class="pagePane"><header class="mobileHeader"><div class="brand"><strong>FORMA<span>.</span></strong><small>BY ZUZIA FIKS</small></div><div id="mobileIdentity" class="mobileUser"></div></header><main class="shell"><div class="top"><div><div class="muted small">TWÓJ TRENING. TWOJE TEMPO.</div><h1 id="title">FORMA</h1></div><span class="tag">● TWOJA PRZESTRZEŃ</span></div><div id="flash"></div><nav class="tabs" id="tabs"></nav><div id="app">Ładowanie…</div><footer>FORMA | by Zuzia Fiks · Konto prywatne · Dane zapisane w Supabase.</footer></main></div></div><nav class="bottomNav" id="mobileNav" aria-label="Nawigacja mobilna"></nav><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -1552,8 +1553,8 @@ function captureTrainingDraft(){
  });
 }
 function f17Flip(index){captureTrainingDraft();f17Expanded=f17Expanded===index?-1:index;render()}
-function f17ChangeExercise(index,id){captureTrainingDraft();trainingDraft.items[index].exercise_id=id;render()}
-function f17AddExercise(){captureTrainingDraft();const live=f26FilteredExercises('personal');if(!live.length)return message('Dodaj najpierw ćwiczenie do biblioteki.',true);
+function f17ChangeExercise(index,id){captureTrainingDraft();trainingDraft.items[index].exercise_id=id;trainingDraft.items[index]._muscleGroup=exercises.find(e=>e.id===id)?.muscle_group||'all';render()}
+function f17AddExercise(){captureTrainingDraft();const live=f20SelectableExercises('personal');if(!live.length)return message('Dodaj najpierw ćwiczenie do biblioteki.',true);
  trainingDraft.items.push({exercise_id:live[0].id,sets_target:3,reps_target:'10',weight_target_kg:0,notes:''});f17Expanded=trainingDraft.items.length-1;f17MobilePane='editor';render();}
 function f17MoveExercise(index,direction){captureTrainingDraft();const to=index+direction;if(to<0||to>=trainingDraft.items.length)return;
  const a=trainingDraft.items;[a[index],a[to]]=[a[to],a[index]];f17Expanded=to;render()}
@@ -1609,9 +1610,9 @@ function f17SpecificHistory(exId){
 function f17ExerciseCard(x,i){
  const open=i===f17Expanded;
  const exercise=exercises.find(e=>e.id===x.exercise_id),name=exercise?.name||'Ćwiczenie z biblioteki';
- const choices=f26FilteredExercises('personal',exercise?.id);
+ const choices=f27FilteredForCard('personal',x);
  return `<article class="f17Exercise ${open?'active':''}"><div class="f17ExerciseTitle"><span class="f17Counter">${String(i+1).padStart(2,'0')}</span><button type="button" class="f17ExerciseTitleText" onclick="f17Flip(${i})" aria-expanded="${open}"><strong>${esc(name)}${exercise?.archived_at?' (archiwalne)':''}</strong><small>${esc(x.sets_target)} × ${esc(x.reps_target)} · ${esc(x.weight_target_kg)} kg</small></button><button type="button" class="f17More" onclick="f17Flip(${i})" aria-label="${open?'Zwiń':'Rozwiń'} ćwiczenie">${open?'⌃':'⌄'}</button></div>
- ${open?`<div class="f17ExerciseDetails"><div class="f17LabelGroup"><label for="trainingExercise-${i}">Ćwiczenie</label><select id="trainingExercise-${i}" onchange="f17ChangeExercise(${i},this.value)">${choices.map(e=>`<option value="${esc(e.id)}" ${e.id===x.exercise_id?'selected':''}>${esc(e.name)}${e.archived_at?' (archiwalne)':''}</option>`).join('')}</select></div>
+ ${open?`<div class="f17ExerciseDetails">${f27CardGroupControl('personal',i,x)}<div class="f17LabelGroup"><label for="trainingExercise-${i}">Ćwiczenie</label><select id="trainingExercise-${i}" onchange="f17ChangeExercise(${i},this.value)">${choices.map(e=>`<option value="${esc(e.id)}" ${e.id===x.exercise_id?'selected':''}>${esc(e.name)}${e.archived_at?' (archiwalne)':''}</option>`).join('')}</select></div>
  <div class="f17Fields3"><div class="f17LabelGroup"><label for="trainingSets-${i}">Serie</label><input id="trainingSets-${i}" type="number" min="1" max="30" step="1" value="${esc(x.sets_target)}"></div><div class="f17LabelGroup"><label for="trainingReps-${i}">Powtórzenia</label><input id="trainingReps-${i}" maxlength="40" value="${esc(x.reps_target)}"></div><div class="f17LabelGroup"><label for="trainingWeight-${i}">Ciężar (kg)</label><input id="trainingWeight-${i}" type="number" min="0" max="9999" step="0.25" value="${esc(x.weight_target_kg)}"></div></div>
  <div class="f17LabelGroup"><label for="trainingExNotes-${i}">Wskazówki do ćwiczenia</label><input id="trainingExNotes-${i}" value="${esc(x.notes||'')}" placeholder="Np. przerwy 90 sekund"></div>
  ${f20EditorOpinion(x.exercise_id)}${f18TrainerActiveAlert(x.exercise_id)}<div class="f17InlineHistory"><h4>Ostatnie wyniki: ${esc(name)}</h4>${f17SpecificHistory(x.exercise_id)}</div>
@@ -1643,7 +1644,7 @@ function f17FullEditor(){
  <div class="f17MobileSwitch"><button class="ghost ${f17MobilePane==='editor'?'active':''}" type="button" onclick="f17ChangePane('editor')">Nowy plan</button><button class="ghost ${f17MobilePane==='history'?'active':''}" type="button" onclick="f17ChangePane('history')">Poprzednie treningi</button></div>
  <div class="f17Columns ${f17MobilePane==='history'?'f17MobileHistory':''}"><div class="f17Main"><section class="f17Panel"><div class="f17SectionHeading"><h2>Tworzony trening</h2><span class="statusPill">${d.items.length} ćwiczeń</span></div>
  <div class="f17Field"><label for="trainingName">Nazwa treningu *</label><input id="trainingName" value="${esc(d.name)}" maxlength="120" placeholder="Np. Trening dołu / Upper body"></div>
- <div class="f17SectionHeading"><h2>Ćwiczenia</h2></div>${f26GroupControl('personal')}<div class="f17ExerciseList">${d.items.length?d.items.map(f17ExerciseCard).join(''):'<div class="f17Empty">Dodaj ćwiczenie z biblioteki albo wybierz je z kilku poprzednich treningów po prawej.</div>'}</div>
+ <div class="f17SectionHeading"><h2>Ćwiczenia</h2></div><div class="f17ExerciseList">${d.items.length?d.items.map(f17ExerciseCard).join(''):'<div class="f17Empty">Dodaj ćwiczenie z biblioteki albo wybierz je z kilku poprzednich treningów po prawej.</div>'}</div>
  <button class="f17AddExercise" type="button" onclick="f17AddExercise()">＋ Dodaj ćwiczenie z biblioteki</button>
  <div class="f17Field" style="margin-top:22px"><label for="trainingNotes">Wskazówki do całego treningu</label><textarea id="trainingNotes" rows="3" placeholder="Opcjonalne uwagi dla podopiecznej">${valTextarea(d.notes)}</textarea></div></section></div>${f17HistoryPanel()}</div>
  <div class="f17Saving"><p class="hint">Plan dotyczy wybranego terminu w Kalendarzu. Zapis nie zmienia historii.</p><div class="f17SaveButtons"><button class="ghost" type="button" onclick="f17CancelEditor()">Anuluj</button><button type="button" class="primary" id="saveTrainingButton" onclick="saveTrainingDraft()">✓ Zapisz plan</button></div></div></div>`;
@@ -1997,15 +1998,15 @@ function f18CaptureHomeDraft(){if(!f18HomeEditing||!f18HomeDraft)return;
  f18HomeDraft.items.forEach((item,i)=>{if($('f18HomeEx-'+i)){item.exercise_id=v('f18HomeEx-'+i);item.sets_target=Number(v('f18HomeSets-'+i));item.reps_target=v('f18HomeReps-'+i);item.weight_target_kg=Number(v('f18HomeWeight-'+i));item.notes=v('f18HomeItemNote-'+i)}});
 }
 function f18HomeOpen(i){f18CaptureHomeDraft();f18HomeExpanded=f18HomeExpanded===i?-1:i;render()}
-function f18HomeAdd(){f18CaptureHomeDraft();const e=f26FilteredExercises('home')[0];if(!e)return message('Dodaj najpierw ćwiczenie domowe do biblioteki.',true);
+function f18HomeAdd(){f18CaptureHomeDraft();const e=f20SelectableExercises('home')[0];if(!e)return message('Dodaj najpierw ćwiczenie domowe do biblioteki.',true);
  f18HomeDraft.items.push({exercise_id:e.id,sets_target:3,reps_target:'10',weight_target_kg:0,notes:''});f18HomeExpanded=f18HomeDraft.items.length-1;render()}
 function f18HomeDelete(i){f18CaptureHomeDraft();f18HomeDraft.items.splice(i,1);f18HomeExpanded=f18HomeDraft.items.length?Math.min(i,f18HomeDraft.items.length-1):-1;render()}
 function f18HomeMove(i,dir){f18CaptureHomeDraft();const j=i+dir;if(j<0||j>=f18HomeDraft.items.length)return;
  [f18HomeDraft.items[i],f18HomeDraft.items[j]]=[f18HomeDraft.items[j],f18HomeDraft.items[i]];f18HomeExpanded=j;render()}
 function f18HomeEditor(){const d=f18HomeDraft;if(!d)return '';
  return `<div class="f17Editor f18HomeEditor"><div class="f17Header"><div><button type="button" class="f17Back" onclick="f18CancelHome()">← Wróć do planu treningowego</button><h1>Plan domowy</h1><p class="hint">Plan dla: ${esc(clients.find(c=>c.id===clientId())?.full_name||'Podopieczna')} · bez wyboru terminu</p></div><span class="statusPill">Tylko trenerka</span></div>
- <div class="f18HomeEditorBody"><label for="f18HomeName">Nazwa planu *</label><input id="f18HomeName" maxlength="120" value="${esc(d.name)}"><h2 style="margin-top:24px">Ćwiczenia (${d.items.length})</h2>${f26GroupControl('home')}
- ${d.items.map((x,i)=>{const ex=exercises.find(e=>e.id===x.exercise_id),open=f18HomeExpanded===i;return `<article class="f17Exercise"><div class="f17ExerciseTitle"><span class="f17Counter">${String(i+1).padStart(2,'0')}</span><button type="button" class="f17ExerciseTitleText" onclick="f18HomeOpen(${i})"><strong>${esc(ex?.name||'Ćwiczenie')}</strong><small>${esc(x.sets_target)} × ${esc(x.reps_target)} · ${esc(x.weight_target_kg)} kg</small></button><button type="button" class="f17More" onclick="f18HomeOpen(${i})">${open?'⌃':'⌄'}</button></div>${open?`<div class="f17ExerciseDetails"><label>Ćwiczenie z biblioteki</label><select id="f18HomeEx-${i}" onchange="f20HomeChangeExercise(${i},this.value)">${f26FilteredExercises('home',x.exercise_id).map(e=>`<option value="${esc(e.id)}" ${e.id===x.exercise_id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>${f20EditorOpinion(x.exercise_id)}${f18TrainerActiveAlert(x.exercise_id)}
+ <div class="f18HomeEditorBody"><label for="f18HomeName">Nazwa planu *</label><input id="f18HomeName" maxlength="120" value="${esc(d.name)}"><h2 style="margin-top:24px">Ćwiczenia (${d.items.length})</h2>
+ ${d.items.map((x,i)=>{const ex=exercises.find(e=>e.id===x.exercise_id),open=f18HomeExpanded===i;return `<article class="f17Exercise"><div class="f17ExerciseTitle"><span class="f17Counter">${String(i+1).padStart(2,'0')}</span><button type="button" class="f17ExerciseTitleText" onclick="f18HomeOpen(${i})"><strong>${esc(ex?.name||'Ćwiczenie')}</strong><small>${esc(x.sets_target)} × ${esc(x.reps_target)} · ${esc(x.weight_target_kg)} kg</small></button><button type="button" class="f17More" onclick="f18HomeOpen(${i})">${open?'⌃':'⌄'}</button></div>${open?`<div class="f17ExerciseDetails">${f27CardGroupControl('home',i,x)}<label>Ćwiczenie z biblioteki</label><select id="f18HomeEx-${i}" onchange="f20HomeChangeExercise(${i},this.value)">${f27FilteredForCard('home',x).map(e=>`<option value="${esc(e.id)}" ${e.id===x.exercise_id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>${f20EditorOpinion(x.exercise_id)}${f18TrainerActiveAlert(x.exercise_id)}
  <div class="f17Fields3"><div><label>Serie</label><input id="f18HomeSets-${i}" type="number" min="1" max="30" value="${esc(x.sets_target)}"></div><div><label>Powtórzenia</label><input id="f18HomeReps-${i}" maxlength="40" value="${esc(x.reps_target)}"></div><div><label>Ciężar (kg)</label><input id="f18HomeWeight-${i}" type="number" min="0" max="9999" step="0.25" value="${esc(x.weight_target_kg)}"></div></div>
  <label>Wskazówki</label><input id="f18HomeItemNote-${i}" value="${esc(x.notes)}" maxlength="1000"><div class="f17ItemActions"><button type="button" class="ghost" ${!i?'disabled':''} onclick="f18HomeMove(${i},-1)">↑ Wyżej</button><button type="button" class="ghost" ${i===d.items.length-1?'disabled':''} onclick="f18HomeMove(${i},1)">↓ Niżej</button><button type="button" class="ghost dangerButton" onclick="f18HomeDelete(${i})">Usuń</button></div></div>`:''}</article>`}).join('')}
  <button type="button" class="f17AddExercise" onclick="f18HomeAdd()">＋ Dodaj ćwiczenie</button><label for="f18HomeNotes">Wskazówki do całego treningu</label><textarea id="f18HomeNotes" rows="3">${valTextarea(d.notes)}</textarea></div>
@@ -2077,8 +2078,8 @@ function f18CaptureHomeDraft(){
 function f18HomeEditor(){const d=f18HomeDraft;if(!d)return '';
  return `<div class="f17Editor f18HomeEditor"><div class="f17Header"><div><button type="button" class="f17Back" onclick="f18CancelHome()">← Wróć do planu treningowego</button><h1>${d.sessionId?'Edytuj trening domowy':'Dodaj trening domowy'}</h1><p class="hint">${esc(clients.find(c=>c.id===clientId())?.full_name||'Podopieczna')} · termin trafi wyłącznie do kalendarza podopiecznej</p></div><span class="statusPill">Tylko trenerka</span></div>
  <div class="f18HomeEditorBody"><label for="f18HomeName">Nazwa treningu *</label><input id="f18HomeName" maxlength="120" value="${esc(d.name)}">${f20HomeDateFields('f20Trainer',d)}
- <h2 style="margin-top:24px">Ćwiczenia (${d.items.length})</h2>${f26GroupControl('home')}
- ${d.items.map((x,i)=>{const ex=exercises.find(e=>e.id===x.exercise_id),open=f18HomeExpanded===i;return `<article class="f17Exercise"><div class="f17ExerciseTitle"><span class="f17Counter">${String(i+1).padStart(2,'0')}</span><button type="button" class="f17ExerciseTitleText" onclick="f18HomeOpen(${i})"><strong>${esc(ex?.name||'Ćwiczenie')}</strong><small>${esc(x.sets_target)} × ${esc(x.reps_target)} · ${esc(x.weight_target_kg)} kg</small></button><button type="button" class="f17More" onclick="f18HomeOpen(${i})">${open?'⌃':'⌄'}</button></div>${open?`<div class="f17ExerciseDetails"><label>Ćwiczenie z biblioteki</label><select id="f18HomeEx-${i}" onchange="f20HomeChangeExercise(${i},this.value)">${f26FilteredExercises('home',x.exercise_id).map(e=>`<option value="${esc(e.id)}" ${e.id===x.exercise_id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>${f20EditorOpinion(x.exercise_id)}${f18TrainerActiveAlert(x.exercise_id)}
+ <h2 style="margin-top:24px">Ćwiczenia (${d.items.length})</h2>
+ ${d.items.map((x,i)=>{const ex=exercises.find(e=>e.id===x.exercise_id),open=f18HomeExpanded===i;return `<article class="f17Exercise"><div class="f17ExerciseTitle"><span class="f17Counter">${String(i+1).padStart(2,'0')}</span><button type="button" class="f17ExerciseTitleText" onclick="f18HomeOpen(${i})"><strong>${esc(ex?.name||'Ćwiczenie')}</strong><small>${esc(x.sets_target)} × ${esc(x.reps_target)} · ${esc(x.weight_target_kg)} kg</small></button><button type="button" class="f17More" onclick="f18HomeOpen(${i})">${open?'⌃':'⌄'}</button></div>${open?`<div class="f17ExerciseDetails">${f27CardGroupControl('home',i,x)}<label>Ćwiczenie z biblioteki</label><select id="f18HomeEx-${i}" onchange="f20HomeChangeExercise(${i},this.value)">${f27FilteredForCard('home',x).map(e=>`<option value="${esc(e.id)}" ${e.id===x.exercise_id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>${f20EditorOpinion(x.exercise_id)}${f18TrainerActiveAlert(x.exercise_id)}
  <div class="f17Fields3"><div><label>Serie</label><input id="f18HomeSets-${i}" type="number" min="1" max="30" value="${esc(x.sets_target)}"></div><div><label>Powtórzenia</label><input id="f18HomeReps-${i}" maxlength="40" value="${esc(x.reps_target)}"></div><div><label>Ciężar (kg)</label><input id="f18HomeWeight-${i}" type="number" min="0" max="9999" step="0.25" value="${esc(x.weight_target_kg)}"></div></div>
  <label>Wskazówki</label><input id="f18HomeItemNote-${i}" value="${esc(x.notes)}" maxlength="1000"><div class="f17ItemActions"><button type="button" class="ghost" ${!i?'disabled':''} onclick="f18HomeMove(${i},-1)">↑ Wyżej</button><button type="button" class="ghost" ${i===d.items.length-1?'disabled':''} onclick="f18HomeMove(${i},1)">↓ Niżej</button><button type="button" class="ghost dangerButton" onclick="f18HomeDelete(${i})">Usuń</button></div></div>`:''}</article>`}).join('')}
  <button type="button" class="f17AddExercise" onclick="f18HomeAdd()">＋ Dodaj ćwiczenie</button><label for="f18HomeNotes">Wskazówki do treningu</label><textarea id="f18HomeNotes" rows="3" maxlength="3000">${valTextarea(d.notes)}</textarea></div>
@@ -2311,7 +2312,7 @@ async function f20SaveProfile(event){event.preventDefault();if(!trainer()||!sele
 
 function f20Usage(e){return Array.isArray(e.usage_contexts)&&e.usage_contexts.length?e.usage_contexts:['home','personal']}
 function f20SelectableExercises(type,currentId=''){return validExerciseRows().filter(e=>f20Usage(e).includes(type)||e.id===currentId)}
-function f20HomeChangeExercise(index,id){f18CaptureHomeDraft();if(f18HomeDraft?.items[index])f18HomeDraft.items[index].exercise_id=id;render()}
+function f20HomeChangeExercise(index,id){f18CaptureHomeDraft();if(f18HomeDraft?.items[index]){f18HomeDraft.items[index].exercise_id=id;f18HomeDraft.items[index]._muscleGroup=exercises.find(e=>e.id===id)?.muscle_group||'all'}render()}
 function f20OpinionBadge(exId){const o=f18Opinions.find(x=>x.exercise_id===exId);return o?.rating?` · ★ ${esc(o.rating)}/5`:''}
 
 function f20LibrarySwitch(type){f20LibraryTab=type; if(type==='list')exerciseEditingId='';render()}
@@ -2380,6 +2381,37 @@ function f20EditorOpinion(id){
 }
 
 
+/* FORMA 2.0.6.1 — niezależny filtr partii mięśniowej w każdym kafelku. */
+function f27CardGroup(type,item){
+ if(item._muscleGroup!==undefined)return item._muscleGroup;
+ return exercises.find(e=>e.id===item.exercise_id)?.muscle_group||'all';
+}
+function f27FilteredForCard(type,item){
+ const group=f27CardGroup(type,item);
+ return f20SelectableExercises(type,item.exercise_id)
+  .filter(e=>group==='all'||e.muscle_group===group||e.id===item.exercise_id)
+  .sort((a,b)=>String(a.muscle_group||'').localeCompare(String(b.muscle_group||''),'pl')||String(a.name||'').localeCompare(String(b.name||''),'pl'));
+}
+function f27CardGroupControl(type,index,item){
+ const group=f27CardGroup(type,item);
+ const groups=[...new Set(f20SelectableExercises(type,item.exercise_id).map(e=>e.muscle_group).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pl'));
+ return `<div class="f17LabelGroup f27CardGroup"><label for="f27Muscle-${type}-${index}">Partia mięśniowa</label><select id="f27Muscle-${type}-${index}" onchange="f27ChangeCardGroup('${type}',${index},this.value)">
+  <option value="all" ${group==='all'?'selected':''}>Wszystkie partie</option>
+  ${groups.map(g=>`<option value="${esc(g)}" ${group===g?'selected':''}>${esc(g)}</option>`).join('')}
+ </select></div>`;
+}
+function f27ChangeCardGroup(type,index,value){
+ if(type==='home'){
+  f18CaptureHomeDraft();
+  if(!f18HomeDraft?.items[index])return;
+  f18HomeDraft.items[index]._muscleGroup=value;
+ }else{
+  captureTrainingDraft();
+  if(!trainingDraft?.items[index])return;
+  trainingDraft.items[index]._muscleGroup=value;
+ }
+ render();
+}
 /* FORMA 2.0.6: filtr grup w obu edytorach, bez nadpisywania zapisanego szkicu. */
 let f26PersonalGroup='all',f26HomeGroup='all';
 function f26FilteredExercises(type,currentId=''){
